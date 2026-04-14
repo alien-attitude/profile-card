@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="javascript" href="script.js"/>
+</head>
+<body>
+<article
+        data-testid="test-profile-card"
+        aria-label="User profile card"
+>
+    <div class="card-inner">
+
+        <!-- ── Sidebar ── -->
+        <aside class="card-sidebar" aria-label="Profile sidebar">
+
+            <!-- Avatar -->
+            <figure>
+                <div class="avatar-wrapper">
+                    <img
+                            data-testid="test-user-avatar"
+                            src="alien.jpg"
+                            alt="Profile avatar of Alien 👽 a software developer"
+                            width="100"
+                            height="100"
+                    />
+                </div>
+                <figcaption>avatar</figcaption>
+            </figure>
+
+            <!-- Name -->
+            <div class="profile-identity">
+                <h2
+                        data-testid="test-user-name"
+                        aria-label="User name: Alien 👽"
+                >Alien 👽</h2>
+                <p class="user-role" aria-label="Role: Software Engineer">Software Developer</p>
+            </div>
+
+            <!-- Epoch time -->
+            <div class="time-block" role="region" aria-label="Current epoch time">
+                <div class="time-label">
+                    <span class="time-dot" aria-hidden="true"></span>
+                    Epoch (ms)
+                </div>
+                <time
+                        data-testid="test-user-time"
+                        id="epochTime"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        aria-label="Current time in milliseconds"
+                ></time>
+            </div>
+
+            <!-- Social links -->
+            <nav
+                    data-testid="test-user-social-links"
+                    aria-label="Social media links"
+            >
+                <p class="social-heading" aria-hidden="true">Connect</p>
+                <ul class="social-list">
+                    <li>
+                        <a
+                                data-testid="test-user-social-twitter"
+                                href="https://twitter.com/loyalboyfriendd"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Alien 👽 on Twitter (opens in new tab)"
+                        >
+                            <span class="social-icon" aria-hidden="true">𝕏</span>
+                            twitter
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                                data-testid="test-user-social-github"
+                                href="https://github.com/alien-attitude"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Alien 👽 on GitHub (opens in new tab)"
+                        >
+                            <span class="social-icon" aria-hidden="true">⌥</span>
+                            github
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                                data-testid="test-user-social-linkedin"
+                                href="https://linkedin.com/in/divine-azubuike"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Alien 👽 on LinkedIn (opens in new tab)"
+                        >
+                            <span class="social-icon" aria-hidden="true">in</span>
+                            linkedin
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </aside>
+
+        <!-- ── Main ── -->
+        <div class="card-main">
+
+            <!-- Bio -->
+            <header class="card-header">
+                <p class="section-eyebrow" aria-hidden="true">// about</p>
+                <p
+                        data-testid="test-user-bio"
+                        aria-label="User biography"
+                >
+                    <strong>Full-stack developer</strong> with 3 years building delightful,
+                    accessible web products. Obsessed with the intersection of
+                    <strong>great UX</strong> and clean systems design. Currently focused on
+                    developer tooling and design systems that scale.
+                </p>
+            </header>
+
+            <!-- Hobbies & Dislikes -->
+            <div class="lists-grid">
+
+                <!-- Hobbies -->
+                <section aria-labelledby="hobbies-heading">
+                    <div class="list-section">
+                        <h3
+                                id="hobbies-heading"
+                                class="list-section-title hobbies"
+                        >
+                            <span class="list-pip" aria-hidden="true"></span>
+                            Hobbies
+                        </h3>
+                        <ul
+                                data-testid="test-user-hobbies"
+                                aria-label="List of hobbies"
+                        >
+                            <li>Mechanical keyboards</li>
+                            <li>Generative art</li>
+                            <li>Chess</li>
+                            <li>Music</li>
+                            <li>Open-source contributions</li>
+                            <li>Thinking</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Dislikes -->
+                <section aria-labelledby="dislikes-heading">
+                    <div class="list-section">
+                        <h3
+                                id="dislikes-heading"
+                                class="list-section-title dislikes"
+                        >
+                            <span class="list-pip" aria-hidden="true"></span>
+                            Dislikes
+                        </h3>
+                        <ul
+                                data-testid="test-user-dislikes"
+                                aria-label="List of dislikes"
+                        >
+                            <li>Inaccessible UIs</li>
+                            <li>Noisy stand-ups</li>
+                            <li>Over-engineered solutions</li>
+                            <li>Meetings without agendas</li>
+                            <li>Vendor lock-in</li>
+                            <li>Impostor syndrome</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+        <!-- /card-main -->
+
+    </div>
+    <!-- /card-inner -->
+</article>
+<script src="script.js"></script>
+</body>
+</html>

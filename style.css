@@ -1,0 +1,374 @@
+ /* ── Reset & Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg:           #0e0f11;
+    --surface:      #16181c;
+    --surface-2:    #1e2127;
+    --border:       #2a2d35;
+    --border-hover: #3d4250;
+    --accent:       #e8a84c;
+    --accent-dim:   #3d2e0e;
+    --text-1:       #f0ece4;
+    --text-2:       #9ba3b2;
+    --text-3:       #5c6370;
+    --green:        #4caf82;
+    --green-dim:    #0d2e1e;
+    --red:          #e05c5c;
+    --red-dim:      #2e0d0d;
+    --blue:         #5b9cf6;
+    --blue-dim:     #0d1f3e;
+    --radius-card:  20px;
+    --radius-sm:    8px;
+    --transition:   .18s ease;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    color: var(--text-1);
+}
+
+/* subtle grain overlay */
+body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+    opacity: .5;
+}
+
+/* ── Card ───────────────────────────────────────────── */
+article[data-testid="test-profile-card"] {
+    position: relative; z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    width: 100%;
+    max-width: 780px;
+    box-shadow:
+            0 0 0 1px rgba(255,255,255,.03),
+            0 24px 64px rgba(0,0,0,.55);
+    overflow: hidden;
+    animation: cardIn .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Accent bar top ─────────────────────────────────── */
+article[data-testid="test-profile-card"]::before {
+    content: '';
+    display: block; height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+}
+
+/* ── Inner layout ───────────────────────────────────── */
+.card-inner {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+}
+
+/* ── Sidebar ────────────────────────────────────────── */
+.card-sidebar {
+    padding: 32px 24px 32px 28px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    background: var(--surface);
+    animation: fadeIn .5s .1s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Avatar */
+figure {
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 100px; height: 100px;
+}
+
+.avatar-wrapper::after {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: .7;
+    pointer-events: none;
+}
+
+img[data-testid="test-user-avatar"] {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--surface-2);
+}
+
+figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .65rem;
+    color: var(--text-3);
+    letter-spacing: .06em;
+    text-align: center;
+}
+
+/* Name & title */
+.profile-identity {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+h2[data-testid="test-user-name"] {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-1);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    word-wrap: break-word;
+}
+
+.user-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .65rem;
+    color: var(--accent);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* Time block */
+.time-block {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 20px;
+}
+
+.time-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .58rem;
+    color: var(--text-3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .3; }
+}
+
+time[data-testid="test-user-time"] {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .72rem;
+    color: var(--green);
+    letter-spacing: .03em;
+    word-break: break-all;
+    display: block;
+}
+
+/* Social links */
+nav[data-testid="test-user-social-links"] {
+    width: 100%;
+}
+
+.social-heading {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .58rem;
+    color: var(--text-3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+ul.social-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+ul.social-list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .03em;
+    text-decoration: none;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+    outline-offset: 3px;
+}
+
+ul.social-list a:hover,
+ul.social-list a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+    outline: 2px solid var(--accent);
+}
+
+.social-icon { font-size: .85rem; flex-shrink: 0; }
+
+/* ── Main content ───────────────────────────────────── */
+.card-main {
+    padding: 32px 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeIn .5s .2s both;
+}
+
+/* Header section */
+header.card-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+}
+
+.section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .6rem;
+    color: var(--text-3);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+p[data-testid="test-user-bio"] {
+    font-size: .9rem;
+    line-height: 1.7;
+    color: var(--text-2);
+    font-weight: 300;
+}
+
+p[data-testid="test-user-bio"] strong {
+    color: var(--text-1);
+    font-weight: 700;
+}
+
+/* Hobbies & Dislikes */
+.lists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.list-section {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+}
+
+.list-section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.list-section-title.hobbies  { color: var(--green); }
+.list-section-title.dislikes { color: var(--red); }
+
+.list-pip {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.hobbies .list-pip  { background: var(--green); }
+.dislikes .list-pip { background: var(--red); }
+
+ul[data-testid="test-user-hobbies"],
+ul[data-testid="test-user-dislikes"] {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+ul[data-testid="test-user-hobbies"]  li { color: var(--text-2); }
+ul[data-testid="test-user-dislikes"] li { color: var(--text-2); }
+
+ul[data-testid="test-user-hobbies"]  li::before { content: '↳ '; color: var(--green); font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
+ul[data-testid="test-user-dislikes"] li::before { content: '↳ '; color: var(--red);   font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
+
+ul li {
+    font-size: .85rem;
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+/* ── Focus styles (keyboard nav) ───────────────────── */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+
+/* tablet */
+@media (max-width: 680px) {
+    .card-inner {
+        grid-template-columns: 1fr;
+    }
+    .card-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 28px 24px;
+        flex-direction: column;
+        align-items: center;
+    }
+    .lists-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* mobile */
+@media (max-width: 440px) {
+    body { padding: 20px 12px; }
+    .card-main { padding: 20px 18px; }
+    .lists-grid { grid-template-columns: 1fr; }
+    h2[data-testid="test-user-name"] { font-size: 1.1rem; }
+}
